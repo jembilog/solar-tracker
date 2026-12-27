@@ -97,4 +97,33 @@ text{
     text-anchor: middle;
     font: 12px system-ui
 }
+
+#pn,
+#orb {
+    transition: transform 1s linear
+}
+ 
+#pn {
+    transform-origin: 180px 140px
+}
+ 
+.wire {
+    fill: none;
+    stroke: #ffffff24;
+    stroke-width: 3
+}
+ 
+.flow {
+    fill: none;
+    stroke-width: 5;
+    stroke-linecap: round;
+    stroke-dasharray: 1 15;
+    animation: f .8s linear infinite;
+    opacity: 0
+}
+ 
+.flow.on {
+    opacity: 1
+}
+
 </style>
