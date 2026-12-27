@@ -280,4 +280,42 @@ label button {
     outline: 2px solid #f5a623;
     outline-offset: 2px
 }
+
+@media(max-width:420px) {
+    .g4 {
+        grid-template-columns: 1fr 1fr
+    }
+ 
+    main {
+        padding: 8px
+    }
+ 
+    .big {
+        font-size: 26px
+    }
+}
+ 
+section {
+    columns: auto
+}
+ 
+@media(min-width:700px) {
+    section {
+        columns: 2
+    }
+}
+ 
+@media(min-width:1024px) {
+    section {
+        columns: 3
+    }
+}
+ 
+header {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: space-between;
+    align-items: center
+}
 </style>
