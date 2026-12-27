@@ -190,4 +190,26 @@ li {
     padding: 5px 0;
     border-bottom: 1px solid #ffffff17
 }
+
+@media(prefers-reduced-motion:reduce) {
+    .flow {
+        animation: none
+    }
+}
+
+main{
+    display: block;
+    max-width: 1200px;
+}
+
+header{
+   position: sticky;
+    top: env(safe-area-inset-top, 0);
+    z-index: 2;
+    background: #191a28f2;
+    padding: 8px 0;
+    margin-bottom: 8px
+}
+
+
 </style>
