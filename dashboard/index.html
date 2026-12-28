@@ -677,5 +677,66 @@ const stop = () => {
     document.querySelectorAll('#ft,#fc').forEach(f => f.classList.remove('on'))
 };
 
-
+async function sleep() {
+    if (until) return;
+    const s = +$('sd').value;
+    try {
+        if (!sim) {
+            const r = await fetch('/sleep?s=' + s);
+            if (!r.ok) throw 0
+        }
+        until = Date.now() + s * 1000;
+        log('Sleep mode for ' + s + ' seconds');
+        stop()
+    } catch (e) {
+        log('Sleep request failed')
+    }
+}
+$('sl').onclick = sleep;
+$('tm').onchange = () => $('ma').disabled = $('tm').value !== '1';
+$('ma').oninput = () => $('mv').textContent = $('ma').value + '°';
+$('csv').onclick = () => {
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob(['time,voltage_V,current_mA,power_W,light_lux,angle_deg,load,tracking\n' + rows.join('\n')], {
+        type: 'text/csv'
+    }));
+    a.download = 'suntrack_readings.csv';
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000)
+};
+async function poll() {
+    if (until) {
+        const left = Math.ceil((until - Date.now()) / 1000);
+        if (left > 0) {
+            $('st').textContent = 'Sleeping, wakes in ' + left + ' s';
+            return setTimeout(poll, 1000)
+        }
+        until = 0;
+        last = Date.now();
+        log('Sleep finished, reconnecting')
+    }
+    try {
+        if (sim) show(fake());
+        else {
+            const k = clock();
+            const r = await fetch(`/data?dirt=${$('d').value}&cloud=${$('cl').value}&charge=${$('mode').value==='charge'?1:0}&manual=${$('tm').value}&angle=${$('ma').value}&night=${k.day?0:1}&sun=${k.sun.toFixed(0)}&light=${(k.light*100).toFixed(0)}`, {
+                cache: 'no-store',
+                signal: AbortSignal.timeout(3000)
+            });
+            if (!r.ok) throw 0;
+            const d = await r.json();
+            if (!until) {
+                show(d);
+                watch('off', false, '', 'Reconnected')
+            }
+        }
+    } catch (e) {
+        $('st').textContent = 'Disconnected from ESP32-S3. Check the SolarTracker Wi-Fi.';
+        stop();
+        watch('off', true, 'Disconnected from ESP32-S3')
+    }
+    setTimeout(poll, 1000)
+}
+addEventListener('resize', graph);
+poll();
 </script></body></html>
