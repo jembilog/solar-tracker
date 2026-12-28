@@ -430,5 +430,23 @@ let job = null,
     last = Date.now();
 const hw = [];
 
+function clock() {
+    const n = new Date(),
+        real = $('rt').checked,
+        t = real ? n.getHours() + n.getMinutes() / 60 : +$('tt').value;
+    if (real) $('tt').value = t;
+    $('tt').disabled = real;
+    const hh = Math.floor(t),
+        mm = String(Math.floor((t - hh) * 60)).padStart(2, '0');
+    $('tl').textContent = `${hh%12||12}:${mm} ${hh<12?'AM':'PM'}`;
+    const day = t >= 6 && t < 18,
+        f = ((t + 18) % 12) / 12;
+    return {
+        day,
+        arc: 180 * f,
+        sun: Math.max(45, Math.min(135, 180 * f)),
+        light: day ? Math.max(.15, Math.sin(Math.PI * f)) : 0
+    }
+}
 
 </script>
