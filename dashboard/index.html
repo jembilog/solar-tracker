@@ -449,4 +449,29 @@ function clock() {
     }
 }
 
+function fake() {
+    const k = clock(),
+        night = !k.day,
+        c = (1 - $('cl').value / 100) * k.light,
+        ch = $('mode').value === 'charge',
+        sun = k.sun,
+        to = night ? 45 : $('tm').value === '1' ? +$('ma').value : sun;
+    pa += Math.max(-3, Math.min(3, to - pa));
+    let w = 2 * c * (1 - $('d').value / 100) * Math.cos((sun - pa) * Math.PI / 180),
+        v = Math.sqrt(w * 10);
+    if (ch) {
+        w *= .7;
+        v = w > .05 ? 5 : 0;
+        if (!v) w = 0
+    }
+    return {
+        v,
+        w,
+        i: v ? w / v * 1000 : 0,
+        lux: 45000 * c,
+        e: Math.max(0, 2600 * c - (sun - pa) * 25 * c),
+        we: Math.max(0, 2600 * c + (sun - pa) * 25 * c),
+        a: pa
+    }
+}
 </script>
