@@ -1,78 +1,76 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>SunTrack dashboard</title>
-
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>SunTrack dashboard</title>
 <style>
-*{
+* {
     box-sizing: border-box;
-    margin: 0;
+    margin: 0
 }
 
-body{
-    background:radial-gradient(at 15% 0, #2b2c4a, #14151f 60%) fixed #14141f;
+body {
+    background: radial-gradient(at 15% 0, #2b2c4a, #14151f 60%) fixed #14151f;
     color: #eef0fa;
     font: 13px/1.4 system-ui, sans-serif;
-    padding: env(safe-area-inset-top, 0) 0
-env(safe-area-inset-bottom, 0);
+    padding: env(safe-area-inset-top, 0) 0 env(safe-area-inset-bottom, 0)
 }
 
-main{
+main {
     max-width: 980px;
-    margin:auto;
+    margin: auto;
     padding: 12px;
-    display: grid;
-    gap:10px;
-    grid-template-columns: repeat(auto-fit,minmax(min(340px, 100%), 1fr));
-    align-items: start;
-}
-
-.col{
     display: grid;
     gap: 10px;
-    min-width: 0;
+    grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr));
+    align-items: start
 }
 
-.c{
+.col {
+    display: grid;
+    gap: 10px;
+    min-width: 0
+}
+
+.c {
     background: #ffffff0d;
-    border:1px solid #ffffff17;
+    border: 1px solid #ffffff17;
     border-radius: 14px;
     padding: 12px;
-    min-width: 0;
+    min-width: 0
 }
 
-h1{
-    font-size: 18px;
+h1 {
+    font-size: 18px
 }
 
-h2{
-    font-size:14px;
-    font-weight:600;
+h2 {
+    font-size: 14px;
+    font-weight: 600
 }
 
-small{
-    color:#9ea3ba;
+small {
+    color: #9ea3ba
 }
 
-.g4,.g2{
+.g4,
+.g2 {
     display: grid;
-    gap:8px;
-    grid-template-columns: repeat(4, minmax(0,1fr));
-    text-align: center;
+    gap: 8px;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    text-align: center
 }
 
-.g2{
-    grid-template-columns: 1fr 1fr;
+.g2 {
+    grid-template-columns: 1fr 1fr
 }
 
-b{
-    font-variant-numeric: tabular-nums;
+b {
+    font-variant-numeric: tabular-nums
 }
 
-.big{
+.big {
     font-size: 32px;
-    font-weight: 400;
+    font-weight: 400
 }
 
-.bar{
+.bar {
     height: 14px;
     background: #ffffff14;
     border-radius: 4px;
@@ -84,15 +82,15 @@ b{
     height: 100%;
     width: 0;
     background: #7275d8;
-    transition: width .8s;
+    transition: width .8s
 }
 
-svg{
+svg {
     width: 100%;
-    display: block;
+    display: block
 }
 
-text{
+text {
     fill: #eef0fa;
     text-anchor: middle;
     font: 12px system-ui
@@ -102,17 +100,17 @@ text{
 #orb {
     transition: transform 1s linear
 }
- 
+
 #pn {
     transform-origin: 180px 140px
 }
- 
+
 .wire {
     fill: none;
     stroke: #ffffff24;
     stroke-width: 3
 }
- 
+
 .flow {
     fill: none;
     stroke-width: 5;
@@ -121,13 +119,13 @@ text{
     animation: f .8s linear infinite;
     opacity: 0
 }
- 
+
 .flow.on {
     opacity: 1
 }
 
 @keyframes f {
-    to{
+    to {
         stroke-dashoffset: -16
     }
 }
@@ -137,10 +135,10 @@ circle {
     stroke-width: 3
 }
 
-.arc{
+.arc {
     fill: none;
     stroke-width: 11;
-    stroke-linecap: round;
+    stroke-linecap: round
 }
 
 canvas {
@@ -156,10 +154,11 @@ label {
     margin-top: 8px
 }
 
-input , select{
+input,
+select {
     flex: 1;
     accent-color: #f5a623;
-    font: inherit;
+    font: inherit
 }
 
 select {
@@ -185,7 +184,7 @@ ul {
     max-height: 150px;
     overflow: auto
 }
- 
+
 li {
     padding: 5px 0;
     border-bottom: 1px solid #ffffff17
@@ -197,13 +196,13 @@ li {
     }
 }
 
-main{
+main {
     display: block;
-    max-width: 1200px;
+    max-width: 1200px
 }
 
-header{
-   position: sticky;
+header {
+    position: sticky;
     top: env(safe-area-inset-top, 0);
     z-index: 2;
     background: #191a28f2;
@@ -211,36 +210,43 @@ header{
     margin-bottom: 8px
 }
 
-nav{
+nav {
     display: flex;
     gap: 6px;
-    margin-top: 8px;
+    margin-top: 8px
 }
 
-nav button{
+nav button {
     flex: 1;
     background: #ffffff14
 }
+
 nav button[aria-current] {
     background: #5b5fd0
 }
 
-section{
+section {
     columns: 320px 3;
-    column-gap: 10px;
+    column-gap: 10px
+}
+
+section>* {
+    break-inside: avoid;
+    margin-bottom: 10px;
+    width: 100%
 }
 
 section>.c,
-section>.g2{
-    display: block;
+section>.g2 {
+    display: block
 }
 
-section>.g4{
-    display: grid;
+section>.g4 {
+    display: grid
 }
 
-section>.g2{
-    display: grid;
+section>.g2 {
+    display: grid
 }
 
 [hidden] {
@@ -270,10 +276,9 @@ label button {
     width: 100%
 }
 
-.c svg[aria-label]
-{
+.c svg[aria-label] {
     max-width: 480px;
-    margin:auto
+    margin: auto
 }
 
 :focus-visible {
@@ -285,32 +290,32 @@ label button {
     .g4 {
         grid-template-columns: 1fr 1fr
     }
- 
+
     main {
         padding: 8px
     }
- 
+
     .big {
         font-size: 26px
     }
 }
- 
+
 section {
     columns: auto
 }
- 
+
 @media(min-width:700px) {
     section {
         columns: 2
     }
 }
- 
+
 @media(min-width:1024px) {
     section {
         columns: 3
     }
 }
- 
+
 header {
     display: flex;
     flex-wrap: wrap;
@@ -318,7 +323,6 @@ header {
     justify-content: space-between;
     align-items: center
 }
-
 </style></head><body><main><header><h1>SunTrack <span id="src" style="font-size:11px;padding:2px 8px;border-radius:99px;background:#f5a623;color:#14151f;vertical-align:middle">SIMULATED</span></h1><small id="st">Connecting…</small><nav><button data-t="live" aria-current="page">Monitor</button><button data-t="comp">Compare</button><button data-t="ctl">Controls</button></nav></header>
 <section id="live"><div class="c"><h2>Sun and panel position</h2>
 <svg viewBox="0 0 360 210" role="img" aria-label="Estimated sun position and tilting solar panel">
@@ -384,19 +388,14 @@ header {
 <ul id="log"><li>No alerts yet.</li></ul></div>
 <div class="c"><h2>About</h2>
 <p><b>IoT-Based Solar Tracking System with Power Output Monitoring</b></p><p>Objective: develop and evaluate a single-axis solar tracker with power output monitoring.</p><p>BSCpE 1A<br>Jemelrey D. Abastillas<br>[Group members]</p></div></section></main>
-
-
 <script>
-
 const $ = i => document.getElementById(i);
 const G = [
-    ['v','Voltage', 'V', 8,2,'#2fd39a'],
+    ['v', 'Voltage', 'V', 8, 2, '#2fd39a'],
     ['i', 'Current', 'mA', 1000, 0, '#f5a623'],
     ['lux', 'Light', 'lux', 120000, 0, '#4ea8de']
-]
-
+];
 const P = 'M10 50A40 40 0 0 1 90 50';
-
 $('gauges').innerHTML = G.map(g => `<div><svg viewBox="0 0 100 60"><path class="arc" stroke="#ffffff1a" d="${P}"/><path class="arc" id="g${g[0]}" stroke="${g[5]}" d="${P}" pathLength="100" stroke-dasharray="0 200"/></svg><b id="t${g[0]}">–</b><br><small>${g[1]} (${g[2]})</small></div>`).join('');
 const rows = [],
     flag = {};
@@ -414,13 +413,12 @@ function log(m) {
     l.prepend(li);
     if (l.children.length > 50) l.lastChild.remove()
 }
- 
+
 function watch(k, on, m, off) {
     if (on && !flag[k]) log(m);
     if (!on && flag[k] && off) log(off);
     flag[k] = on
 }
-
 let pa = 90;
 const sim = location.protocol !== 'http:';
 let job = null,
@@ -590,7 +588,6 @@ function show(d) {
     measure(d);
     $('st').textContent = (sim ? 'Browser preview' : 'ESP32-S3') + (d.live ? ', live data, updated ' : ', simulated data, updated ') + '' + new Date().toLocaleTimeString()
 }
-
 const res = {};
 
 function start(t) {
@@ -632,7 +629,6 @@ function measure(d) {
     job = null;
     $('cm').textContent = 'Saved. Take both under the same light. The system’s own power use is not included.';
 }
-
 $('bf').onclick = () => start('f');
 $('bt').onclick = () => start('t');
 document.querySelectorAll('nav button').forEach(b => b.onclick = () => {
@@ -651,7 +647,6 @@ $('demo').onclick = () => {
     $('as').checked = false;
     document.querySelector('nav button').click()
 };
-
 let bl = 0;
 try {
     bl = +localStorage.getItem('bl') || 0
@@ -676,7 +671,6 @@ const stop = () => {
     job = null;
     document.querySelectorAll('#ft,#fc').forEach(f => f.classList.remove('on'))
 };
-
 async function sleep() {
     if (until) return;
     const s = +$('sd').value;
