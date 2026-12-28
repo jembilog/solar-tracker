@@ -474,4 +474,43 @@ function fake() {
         a: pa
     }
 }
+
+function graph() {
+    const c = $('gr'),
+        W = c.clientWidth,
+        H = c.clientHeight,
+        r = devicePixelRatio || 1,
+        x = c.getContext('2d');
+    c.width = W * r;
+    c.height = H * r;
+    x.scale(r, r);
+    x.font = '11px system-ui';
+    x.fillStyle = '#9ea3ba';
+    x.strokeStyle = '#ffffff1f';
+    for (const m of [0, 1, 2]) {
+        const y = H - 8 - m * 2.5 / 5.5 * (H - 16);
+        x.fillText(m * 2.5 + ' W', 0, y + 3);
+        x.beginPath();
+        x.moveTo(28, y);
+        x.lineTo(W, y);
+        x.stroke()
+    }
+    [
+        [hw, '#2fd39a']
+    ].forEach(([d, k]) => {
+        if (!d.length) return;
+        const X = j => 28 + j * (W - 30) / 59,
+            Y = v => H - 8 - v / 5.5 * (H - 16);
+        x.beginPath();
+        d.forEach((v, j) => x.lineTo(X(j), Y(v)));
+        x.strokeStyle = k;
+        x.lineWidth = 2.5;
+        x.stroke();
+        x.lineTo(X(d.length - 1), Y(0));
+        x.lineTo(28, Y(0));
+        x.fillStyle = k + '33';
+        x.fill()
+    })
+}
+
 </script>
