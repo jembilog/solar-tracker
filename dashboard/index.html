@@ -652,4 +652,30 @@ $('demo').onclick = () => {
     document.querySelector('nav button').click()
 };
 
+let bl = 0;
+try {
+    bl = +localStorage.getItem('bl') || 0
+} catch (e) {}
+let cur = null;
+$('base').onclick = () => {
+    if (!cur || cur.lux < 5000 || cur.w <= 0 || $('mode').value !== 'test') {
+        log('Baseline needs Test mode, good light and a clean panel');
+        return
+    }
+    bl = cur.w / cur.lux;
+    try {
+        localStorage.setItem('bl', bl)
+    } catch (e) {}
+    log('Clean-panel baseline saved')
+};
+const stop = () => {
+    ['s1', 's2', 's3'].forEach(i => {
+        $(i).textContent = 'Offline';
+        $(i).style.color = '#ff6b7a'
+    });
+    job = null;
+    document.querySelectorAll('#ft,#fc').forEach(f => f.classList.remove('on'))
+};
+
+
 </script></body></html>
