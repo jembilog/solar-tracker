@@ -592,4 +592,24 @@ function show(d) {
 }
 
 const res = {};
+
+function start(t) {
+    if ($('mode').value !== 'test') {
+        $('cm').textContent = 'Switch to Test mode under Controls first.';
+        return
+    }
+    $('tm').value = t === 'f' ? '1' : '0';
+    $('ma').value = 90;
+    $('ma').oninput();
+    $('ma').disabled = t !== 'f';
+    job = {
+        t,
+        n: [],
+        prev: null,
+        wait: 0
+    };
+    $('cm').textContent = 'Moving the panel…';
+}
+
+
 </script>
