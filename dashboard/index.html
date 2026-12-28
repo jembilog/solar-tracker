@@ -403,5 +403,22 @@ const rows = [],
 let until = 0,
     dark = 0;
 
-    
+function log(m) {
+    const l = $('log');
+    if (!flag.any) {
+        l.innerHTML = '';
+        flag.any = 1
+    }
+    const li = document.createElement('li');
+    li.textContent = new Date().toLocaleTimeString() + '  ' + m;
+    l.prepend(li);
+    if (l.children.length > 50) l.lastChild.remove()
+}
+ 
+function watch(k, on, m, off) {
+    if (on && !flag[k]) log(m);
+    if (!on && flag[k] && off) log(off);
+    flag[k] = on
+}
+
 </script>
