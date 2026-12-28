@@ -611,5 +611,24 @@ function start(t) {
     $('cm').textContent = 'Moving the panel…';
 }
 
-
-</script>
+function measure(d) {
+    if (!job) return;
+    if ($('mode').value !== 'test' || $('tm').value !== (job.t === 'f' ? '1' : '0') || d.lux < 5000) {
+        job = null;
+        $('cm').textContent = 'Stopped: needs Test mode, unchanged settings and enough light.';
+        return
+    }
+    const ready = job.t === 'f' ? Math.abs(d.a - 90) <= 2 : job.wait > 2 && Math.abs(d.a - job.prev) <= 3;
+    job.prev = d.a;
+    job.wait++;
+    if (!ready) return;
+    job.n.push(d.w);
+    $('cm').textContent = `Measuring ${job.n.length} of 10…`;
+    if (job.n.length < 10) return;
+    res[job.t] = job.n.reduce((a, b) => a + b) / 10;
+    $('c' + job.t).textContent = res[job.t].toFixed(2) + ' W';
+    if (res.f > 0 && res.t !== undefined) $('cg').textContent = ((res.t - res.f) / res.f * 100).toFixed(1) + '%';
+    if (job.t === 'f') $('tm').value = '0', $('ma').disabled = true;
+    job = null;
+    $('cm').textContent = 'Saved. Take both under the same light. The system’s own power use is not included.';
+}
