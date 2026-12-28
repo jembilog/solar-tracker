@@ -513,4 +513,81 @@ function graph() {
     })
 }
 
+function show(d) {
+    cur = d;
+    const now = Date.now(),
+        dt = Math.min((now - last) / 1000, 5);
+    last = now;
+    const ch = $('mode').value === 'charge';
+    G.forEach(([k, , , max, dp]) => {
+        $('t' + k).textContent = d[k].toFixed(dp);
+        $('g' + k).setAttribute('stroke-dasharray', Math.min(100, d[k] / max * 100) + ' 200')
+    });
+    const W = d.w.toFixed(2) + ' W';
+    $('w').textContent = W;
+    $('wb').style.width = Math.min(100, d.w * 20) + '%';
+    $('ns').textContent = W;
+    $('nt').textContent = ch ? 'off' : W;
+    $('nb').textContent = ch ? W : 'off';
+    $('fc').classList.toggle('on', ch && d.w > .01);
+    $('ft').classList.toggle('on', !ch && d.w > .01);
+    const df = d.we - d.e,
+        sum = d.we + d.e,
+        x = sum > 50 ? Math.max(-1, Math.min(1, df / sum * 4)) : 0;
+    $('nd').style.left = 50 + x * 48 + '%';
+    $('bal').textContent = sum <= 50 ? 'Too dark' : Math.abs(x) < .08 ? 'Balanced' : x > 0 ? 'West brighter' : 'East brighter';
+    $('src').textContent = d.live ? 'LIVE' : 'SIMULATED';
+    ['s1', 's2', 's3'].forEach((id, n) => {
+        const ok = d.ok && d.ok[n];
+        $(id).textContent = !d.live ? 'Simulated' : ok ? 'Responding' : 'No reply';
+        $(id).style.color = !d.live ? '#f5a623' : ok ? '#2fd39a' : '#ff6b7a'
+    });
+    $('a').textContent = d.a.toFixed(0) + '°';
+    $('e').textContent = d.e.toFixed(0);
+    $('we').textContent = d.we.toFixed(0);
+    const dim = d.lux < 5000;
+    const night = d.lux < 500,
+        man = $('tm').value === '1';
+    low = !ch && !man && !dim && bl && d.w < bl * d.lux * .8 ? low + 1 : 0;
+    $('al').textContent = ch || man ? 'Not checked' : night ? 'Night' : !bl ? 'Set baseline' : dim ? 'Too dim' : low >= 3 ? 'Clean it' : 'Normal';
+    $('al').style.color = low >= 3 ? '#ff6b7a' : '#2fd39a';
+    peak = Math.max(peak, d.w);
+    wh += d.w * dt / 3600;
+    $('pk').textContent = peak.toFixed(2) + ' W';
+    $('wh').textContent = wh.toFixed(4) + ' Wh';
+    const k = clock(),
+        rad = k.arc * Math.PI / 180,
+        sx = 180 - 140 * Math.cos(rad),
+        sy = 170 - 140 * Math.sin(rad);
+    $('pn').style.transform = `rotate(${d.a-90}deg)`;
+    $('orb').style.transform = `translate(${sx}px,${sy}px)`;
+    $('orb').querySelector('circle').style.display = k.day ? '' : 'none';
+    $('moon').style.display = k.day ? 'none' : '';
+    $('stars').style.display = k.day ? 'none' : '';
+    $('ray').style.display = k.day ? '' : 'none';
+    $('sky').style.fill = k.day ? '#4ea8de30' : '#05061466';
+    for (const [n, v] of [
+            ['x1', sx],
+            ['y1', sy],
+            ['x2', 180],
+            ['y2', 140]
+        ]) $('ray').setAttribute(n, v);
+    $('pos').textContent = k.day ? `Sun about ${k.arc.toFixed(0)}° from the east horizon, panel ${d.a.toFixed(0)}° (limit 45° to 135°).` : `Night: moon shown by time. Panel parked at ${d.a.toFixed(0)}°.`;
+    watch('dust', low >= 3, 'Check or clean the panel', 'Panel back to normal');
+    watch('night', night, 'Night mode: panel parking east', 'Daylight: night mode off');
+    watch('man', man, 'Manual tracking on', 'Auto tracking on');
+    dark = night ? dark + 1 : 0;
+    if ($('as').checked && dark >= 30) {
+        dark = 0;
+        sleep()
+    }
+    rows.push([new Date().toISOString(), d.v.toFixed(2), d.i.toFixed(0), d.w.toFixed(2), d.lux.toFixed(0), d.a.toFixed(0), ch ? 'charging' : 'test', man ? 'manual' : 'auto']);
+    if (rows.length > 3600) rows.shift();
+    $('cn').textContent = rows.length + ' readings';
+    hw.push(d.w);
+    if (hw.length > 60) hw.shift();
+    graph();
+    measure(d);
+    $('st').textContent = (sim ? 'Browser preview' : 'ESP32-S3') + (d.live ? ', live data, updated ' : ', simulated data, updated ') + '' + new Date().toLocaleTimeString()
+}
 </script>
