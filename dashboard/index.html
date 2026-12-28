@@ -632,3 +632,24 @@ function measure(d) {
     job = null;
     $('cm').textContent = 'Saved. Take both under the same light. The system’s own power use is not included.';
 }
+
+$('bf').onclick = () => start('f');
+$('bt').onclick = () => start('t');
+document.querySelectorAll('nav button').forEach(b => b.onclick = () => {
+    document.querySelectorAll('nav button').forEach(n => n === b ? n.setAttribute('aria-current', 'page') : n.removeAttribute('aria-current'));
+    for (const i of ['live', 'comp', 'ctl']) $(i).hidden = i !== b.dataset.t;
+    graph()
+});
+$('demo').onclick = () => {
+    job = null;
+    $('mode').value = 'test';
+    $('tm').value = '0';
+    $('ma').disabled = true;
+    $('rt').checked = true;
+    $('d').value = 0;
+    $('cl').value = 0;
+    $('as').checked = false;
+    document.querySelector('nav button').click()
+};
+
+</script></body></html>
