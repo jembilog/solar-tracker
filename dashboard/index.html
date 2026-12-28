@@ -319,17 +319,68 @@ header {
     align-items: center
 }
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-</style>
+</style></head><body><main><header><h1>SunTrack <span id="src" style="font-size:11px;padding:2px 8px;border-radius:99px;background:#f5a623;color:#14151f;vertical-align:middle">SIMULATED</span></h1><small id="st">Connecting…</small><nav><button data-t="live" aria-current="page">Monitor</button><button data-t="comp">Compare</button><button data-t="ctl">Controls</button></nav></header>
+<section id="live"><div class="c"><h2>Sun and panel position</h2>
+<svg viewBox="0 0 360 210" role="img" aria-label="Estimated sun position and tilting solar panel">
+<rect id="sky" width="360" height="176" rx="10"/><path id="stars" fill="#fff" d="M50 40h2v2h-2zM110 70h2v2h-2zM150 22h2v2h-2zM235 55h2v2h-2zM290 28h2v2h-2zM320 90h2v2h-2zM75 105h2v2h-2z"/><path class="wire" stroke-dasharray="3 7" d="M40 170A140 140 0 0 1 320 170"/><path class="wire" d="M20 176H340"/>
+<g id="sun"><line id="ray" stroke="#f5a623" stroke-width="2" stroke-dasharray="4 6"/><g id="orb"><circle r="14" fill="#f5a623" style="fill:#f5a623;stroke:#f5a62355;stroke-width:8"/><path id="moon" d="M4 -13A14 14 0 1 0 13 6A11 11 0 0 1 4 -13Z" fill="#e8ecff"/></g></g>
+<path d="M180 142V176" stroke="#8b93a5" stroke-width="7"/><g id="pn"><rect x="135" y="134" width="90" height="12" rx="3" fill="#5b7cfa"/><path d="M157 134v12M180 134v12M203 134v12" stroke="#ffffff88"/><path d="M180 134V112" stroke="#2fd39a" stroke-width="2"/></g>
+<text x="40" y="196">East</text><text x="320" y="196">West</text></svg>
+<small id="pos">Waiting for readings…</small></div>
+<div class="c"><h2>Power flow</h2>
+<svg viewBox="0 0 360 250" role="img" aria-label="Solar panel feeds the test load or battery; a power bank feeds the ESP32 and servo">
+<path class="wire" d="M180 80Q180 130 90 130V165M180 80Q180 130 270 130V165M135 225H225" />
+<path class="flow" id="ft" stroke="#f5a623" d="M180 80Q180 130 90 130V165"/><path class="flow" id="fc" stroke="#f5a623" d="M180 80Q180 130 270 130V165"/>
+<circle cx="180" cy="45" r="35" stroke="#f5a623"/><text x="180" y="42">Solar</text><text x="180" y="58" id="ns">–</text>
+<circle cx="90" cy="200" r="35" stroke="#8b8fe8"/><text x="90" y="197">Test load</text><text x="90" y="213" id="nt">–</text>
+<circle cx="270" cy="200" r="35" stroke="#4ea8de"/><text x="270" y="197">Battery</text><text x="270" y="213" id="nb">–</text></svg>
+<svg viewBox="0 0 360 80" role="img" aria-label="Power bank supplies the ESP32 and servo"><path class="wire" d="M125 40H235"/><path class="flow on" stroke="#2fd39a" d="M125 40H235"/>
+<circle cx="90" cy="40" r="35" stroke="#2fd39a"/><text x="90" y="37">Power</text><text x="90" y="53">bank</text><circle cx="270" cy="40" r="35" stroke="#2fd39a"/><text x="270" y="37">ESP32</text><text x="270" y="53">+ servo</text></svg></div>
+<div class="c"><h2>Panel output now</h2>
+<span class="big" id="w">0 W</span><div class="bar"><i id="wb"></i></div>
+<p>Panel status: <b id="al">–</b></p></div>
+<div class="c g4" style="grid-template-columns:repeat(3,1fr)" id="gauges"></div>
+<div class="c g4" style="grid-template-columns:repeat(3,1fr)"><div><small>Servo</small><br><b id="a">–</b></div>
+<div><small>East LDR</small><br><b id="e">–</b></div>
+<div><small>West LDR</small><br><b id="we">–</b></div></div>
+<div class="c"><h2>LDR balance</h2>
+<div style="position:relative;height:12px;background:#ffffff1a;border-radius:6px"><span style="position:absolute;left:50%;width:2px;height:12px;background:#9ea3ba"></span><span id="nd" style="position:absolute;left:50%;top:-3px;width:8px;height:18px;margin-left:-4px;border-radius:4px;background:#f5a623;transition:left .8s"></span></div>
+<div style="display:flex;justify-content:space-between"><small>East</small><small id="bal">–</small><small>West</small></div></div>
+<div class="c"><h2>Sensor status</h2>
+<div class="g4" style="grid-template-columns:repeat(3,1fr)"><div>INA219<br><b id="s1">–</b></div>
+<div>BH1750<br><b id="s2">–</b></div>
+<div>LDRs<br><b id="s3">–</b></div></div></div>
+<div class="c"><h2>Power, last 60 seconds</h2>
+<canvas id="gr"></canvas></div></section>
+<section id="comp" hidden><div class="c"><h2>Tracking vs fixed</h2>
+<div class="g2"><div><small>Fixed (90°)</small><br><span class="big" id="cf">–</span></div>
+<div><small>Tracking</small><br><span class="big" id="ct">–</span></div></div>
+<p>Gain: <b id="cg">–</b></p><label><button id="bf">Measure fixed</button><button id="bt">Measure tracking</button></label>
+<small id="cm">Take both under the same light. The system’s own power use is not included.</small></div>
+<div class="g2"><div class="c"><small>Session peak</small><br><span class="big" id="pk">0 W</span></div>
+<div class="c"><small>Session energy</small><br><span class="big" id="wh">0 Wh</span></div></div>
+<div class="c"><h2>Session readings</h2>
+<small id="cn">0 readings</small><label><button id="csv">Download CSV</button></label></div></section>
+<section id="ctl" hidden><div class="c"><h2>Presentation</h2>
+<label><button id="demo">Start demo mode</button></label>
+<small>Sets test mode, auto tracking, device time and clears the sliders. Match your physical switch.</small></div>
+<div class="c"><h2>Tracking</h2>
+<label>Mode<select id="tm"><option value="0">Auto</option><option value="1">Manual</option></select></label>
+<label>Angle<input id="ma" type="range" min="45" max="135" value="90" disabled><b id="mv">90°</b></label>
+<small>45° faces east, 135° faces west. At night the panel parks at 45°.</small></div>
+<div class="c"><h2>Sleep mode</h2>
+<label>Duration<select id="sd"><option value="30">30 seconds</option><option value="60">1 minute</option><option value="300">5 minutes</option></select></label>
+<label><input id="as" type="checkbox" style="flex:none">Sleep automatically at night</label>
+<label><button id="sl">Sleep now</button></label>
+<small>Wi-Fi turns off while asleep. Rejoin SolarTracker if your device doesn't reconnect.</small></div>
+<div class="c"><h2>Settings</h2>
+<label><input id="rt" type="checkbox" checked style="flex:none">Use this device's time</label>
+<label>Time<input id="tt" type="range" max="23.75" step="0.25" value="12" disabled><b id="tl"></b></label>
+<label hidden>Dirt<input id="d" type="range" max="50" value="0"></label>
+<label hidden>Cloud<input id="cl" type="range" max="80" value="0"></label>
+<label>Mode<select id="mode"><option value="test">Test mode (10 Ω resistor)</option><option value="charge">Charging demo (TP4056)</option></select></label>
+<small>Match this to your physical switch.</small><label><button id="base">Set clean-panel baseline</button></label></div>
+<div class="c"><h2>Alerts log</h2>
+<ul id="log"><li>No alerts yet.</li></ul></div>
+<div class="c"><h2>About</h2>
+<p><b>IoT-Based Solar Tracking System with Power Output Monitoring</b></p><p>Objective: develop and evaluate a single-axis solar tracker with power output monitoring.</p><p>BSCpE 1A<br>Jemelrey D. Abastillas<br>[Group members]</p></div></section></main>
