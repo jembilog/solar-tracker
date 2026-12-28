@@ -397,5 +397,11 @@ const G = [
 
 const P = 'M10 50A40 40 0 0 1 90 50';
 
+$('gauges').innerHTML = G.map(g => `<div><svg viewBox="0 0 100 60"><path class="arc" stroke="#ffffff1a" d="${P}"/><path class="arc" id="g${g[0]}" stroke="${g[5]}" d="${P}" pathLength="100" stroke-dasharray="0 200"/></svg><b id="t${g[0]}">–</b><br><small>${g[1]} (${g[2]})</small></div>`).join('');
+const rows = [],
+    flag = {};
+let until = 0,
+    dark = 0;
 
+    
 </script>
